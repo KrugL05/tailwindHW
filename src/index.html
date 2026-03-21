@@ -4,8 +4,288 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <link rel="stylesheet" href="index.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
+<div class="hidden fixed inset-0 z-10 bg-(--overlay-bg)" id="overlay">
+    <div class="absolute right-0 top-0 h-full w-64 bg-white shadow-xl p-6 flex flex-col gap-4">
+        <div class="flex justify-end" id="svgBurgerClose">
+            <svg class="cursor-pointer" viewBox="0 0 16 16" width="16" height="16" fill="none">
+                <path d="M12.2548 2.75489C12.5282 2.48153 12.9717 2.48153 13.2451 2.75489C13.5184 3.02826 13.5184 3.47176 13.2451 3.74513L8.9902 8.00001L13.2451 12.2549L13.3349 12.3652C13.514 12.6369 13.4841 13.006 13.2451 13.2451C13.006 13.4842 12.6368 13.5141 12.3652 13.335L12.2548 13.2451L7.99995 8.99021L3.74506 13.2451C3.4717 13.5185 3.0282 13.5185 2.75483 13.2451C2.48146 12.9718 2.48146 12.5282 2.75483 12.2549L7.00971 8.00001L2.75483 3.74513L2.66499 3.63478C2.48589 3.36311 2.51575 2.99397 2.75483 2.75489C2.99391 2.51582 3.36305 2.48595 3.63471 2.66505L3.74506 2.75489L7.99995 7.00978L12.2548 2.75489Z"
+                      fill="rgb(0,0,0)"/>
+            </svg>
+        </div>
+        <ul class="flex flex-col gap-4 font-medium mt-2">
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Men</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Women</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Kids</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Jordan</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Sale</li>
+        </ul>
+    </div>
+</div>
+
+<header class="flex justify-around items-center px-4 py-5 bg-white border-b-2 border-neutral-300 border-b-neutral-300 md:py-5 md:px-10">
+    <div>
+        <img src="images/logo.jpg" alt="Logo">
+    </div>
+
+    <nav>
+        <ul class="hidden md:flex md:justify-between md:items-center md:gap-6 md:font-medium">
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Men</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Women</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Kids</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Jordan</li>
+            <li class="hover:underline decoration-2 underline-offset-4 transition-all cursor-pointer">Sale</li>
+        </ul>
+    </nav>
+
+    <div class="flex justify-between items-center gap-4 max-w-51">
+        <div id="searchLabel"
+             class="flex justify-between items-center rounded-4xl py-1 pl-3 gap-2 max-w-34 box-border bg-(--bg-input) focus:max-w-64">
+            <label for="search">
+                <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"
+                     width="18.000000" height="18.000000" fill="none">
+                    <rect id="icons/search" width="18.000000" height="18.000000" x="0.000000" y="0.000000"
+                          fill="rgb(255,255,255)" fill-opacity="0"/>
+                    <path id="Vector"
+                          d="M8.25 14.25C4.93629 14.25 2.25 11.5637 2.25 8.25C2.25 4.93629 4.93629 2.25 8.25 2.25C11.5637 2.25 14.25 4.93629 14.25 8.25C14.25 11.5637 11.5637 14.25 8.25 14.25Z"
+                          stroke="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.500000"/>
+                    <path id="Vector" d="M15.75 15.75L12.4875 12.4875" stroke="rgb(0,0,0)" stroke-linecap="round"
+                          stroke-linejoin="round" stroke-width="1.500000"/>
+                </svg>
+            </label>
+            <input id="search" name="search" type="text" placeholder="Search"
+                   class="outline-none placeholder:text-neutral-300">
+        </div>
+        <div id="svgContainer" class="flex justify-between items-center gap-2 md:gap-4">
+            <button id="fav1" class="group cursor-pointer">
+                <svg class="hover:fill-black group-[.favorited]:fill-black " viewBox="0 0 18 18"
+                     xmlns="http://www.w3.org/2000/svg"
+                     xmlns:xlink="http://www.w3.org/1999/xlink"
+                     width="18.000000" height="18.000000" fill="none">
+                    <rect id="icons/heart" width="18.000000" height="18.000000" x="0.000000" y="0.000000"
+                          fill="rgb(255,255,255)" fill-opacity="0"/>
+                    <path id="Vector"
+                          d="M14.2915 2.56281C13.7909 2.35539 13.2543 2.24863 12.7125 2.24863C12.1706 2.24863 11.634 2.35539 11.1335 2.56281C10.6329 2.77023 10.178 3.07425 9.79497 3.4575L8.99997 4.2525L8.20497 3.4575C7.4312 2.68373 6.38174 2.24903 5.28747 2.24903C4.19319 2.24903 3.14374 2.68373 2.36997 3.4575C1.5962 4.23127 1.1615 5.28072 1.1615 6.375C1.1615 7.46927 1.5962 8.51873 2.36997 9.2925L3.16497 10.0875L8.99997 15.9225L14.835 10.0875L15.63 9.2925C16.0132 8.90943 16.3172 8.45461 16.5247 7.95402C16.7321 7.45342 16.8388 6.91687 16.8388 6.375C16.8388 5.83313 16.7321 5.29658 16.5247 4.79598C16.3172 4.29539 16.0132 3.84057 15.63 3.4575C15.2469 3.07425 14.7921 2.77023 14.2915 2.56281Z"
+                          fill-rule="nonzero" stroke="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="1.500000"/>
+                </svg>
+            </button>
+            <button>
+                <svg class="cursor-pointer" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg"
+                     xmlns:xlink="http://www.w3.org/1999/xlink"
+                     width="18.000000" height="18.000000" fill="none">
+                    <rect id="icons/shopping-bag" width="18.000000" height="18.000000" x="0.000000" y="0.000000"
+                          fill="rgb(255,255,255)" fill-opacity="0"/>
+                    <path id="Vector"
+                          d="M2.25 4.5L2.25 15C2.25 15.3978 2.40804 15.7794 2.68934 16.0607C2.97064 16.342 3.35218 16.5 3.75 16.5L14.25 16.5C14.6478 16.5 15.0294 16.342 15.3107 16.0607C15.592 15.7794 15.75 15.3978 15.75 15L15.75 4.5L13.5 1.5L4.5 1.5L2.25 4.5Z"
+                          fill-rule="nonzero" stroke="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="1.500000"/>
+                    <path id="Vector" d="M2.25 4.5L15.75 4.5" stroke="rgb(0,0,0)" stroke-linecap="round"
+                          stroke-linejoin="round" stroke-width="1.500000"/>
+                    <path id="Vector"
+                          d="M12 7.5C12 8.29565 11.6839 9.05871 11.1213 9.62132C10.5587 10.1839 9.79565 10.5 9 10.5C8.20435 10.5 7.44129 10.1839 6.87868 9.62132C6.31607 9.05871 6 8.29565 6 7.5"
+                          fill-rule="nonzero" stroke="rgb(0,0,0)" stroke-linecap="round" stroke-linejoin="round"
+                          stroke-width="1.500000"/>
+                </svg>
+            </button>
+            <button class="cursor-pointer md:hidden" id="burgerBtn">
+                <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+                     width="20.000000" height="20.000000" fill="none">
+                    <rect id="Frame" width="20.000000" height="20.000000" x="0.000000" y="0.000000"
+                          fill="rgb(255,255,255)" fill-opacity="0" transform="matrix(-1,0,0,1,20,0)"/>
+                    <path id="Vector"
+                          d="M8.99809 6.66697L9.13279 6.68067C9.43559 6.74287 9.66309 7.01087 9.66309 7.33207C9.66289 7.65307 9.43559 7.92127 9.13279 7.98337L8.99809 7.99707L0.66504 7.99707C0.29788 7.99707 0.00018 7.69917 0 7.33207C0 6.96477 0.29777 6.66697 0.66504 6.66697L8.99809 6.66697ZM13.9981 0L14.1328 0.01367C14.4356 0.07584 14.6631 0.34383 14.6631 0.66504C14.6631 0.98625 14.4356 1.25423 14.1328 1.3164L13.9981 1.33008L0.66504 1.33008C0.29777 1.33008 0 1.03231 0 0.66504C0 0.29777 0.29777 0 0.66504 0L13.9981 0Z"
+                          fill="rgb(0,0,0)" fill-rule="nonzero" transform="matrix(-1,0,0,1,17.3318,6.00163)"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main class="max-w-6xl py-10 mx-auto">
+    <div class="flex flex-col gap-4 md:gap-6 px-4 md:flex-row md:px-5">
+        <div class="w-full max-w-100 mx-auto lg:w-5xl lg:max-w-7xl">
+            <div>
+                <h1 class="block md:hidden text-2xl font-bold leading-tight">Nike Air Force 1 '07</h1>
+                <p class="block md:hidden text-xs text-neutral-500 mt-1">Women's Shoe</p>
+                <p class="block md:hidden text-base font-medium mt-3">$115</p>
+            </div>
+            <div class="grid md:grig-cols-1 lg:grid-cols-2 gap-2">
+                <div class="relative bg-gray-100 overflow-hidden aspect-square">
+                    <div class="absolute top-3 left-3 flex items-center gap-1 bg-white px-2 py-1 rounded-xl text-xs font-semibold shadow">
+                        <svg class="w-3 h-3 text-black fill-black" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.163c.969 0 1.371 1.24.588 1.81l-3.37 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.37-2.448a1 1 0 00-1.175 0l-3.37 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.063 9.384c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69L9.049 2.927z"/>
+                        </svg>
+                        Highly Rated
+                    </div>
+                    <img src="images/nike1.jpg"
+                         alt="Nike AF1 front"
+                         class="w-full h-full object-contain"/>
+                </div>
+
+                <div class="bg-gray-100 overflow-hidden aspect-square">
+                    <img src="images/nike2.jpg"
+                         alt="Nike AF1 side"
+                         class="w-full h-full object-contain"
+                    />
+                </div>
+
+                <div class="bg-gray-100 overflow-hidden aspect-square">
+                    <img src="images/nike3.jpg"
+                         alt="Nike AF1 bottom"
+                         class="w-full h-full object-contain"/>
+                </div>
+
+                <div class="bg-gray-100 overflow-hidden aspect-square">
+                    <img src="images/nike4.jpg"
+                         alt="Nike AF1 sole"
+                         class="w-full h-full object-contain"/>
+                </div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-2/5 flex flex-col gap-5">
+            <div>
+                <h1 class="hidden md:block text-2xl font-bold leading-tight">Nike Air Force 1 '07</h1>
+                <p class="hidden md:block text-xs text-neutral-500 mt-1">Women's Shoe</p>
+                <p class="hidden md:block text-base font-medium mt-3">$115</p>
+            </div>
+
+            <div class="flex gap-2">
+                <button class="w-13 h-13 overflow-hidden">
+                    <img src="images/color1.jpg"
+                         class="w-full h-full object-contain" alt="white"/>
+                </button>
+                <button class="w-13 h-13 overflow-hidden">
+                    <img src="images/color2.jpg"
+                         class="w-full h-full object-contain" alt="white"/>
+                </button>
+            </div>
+
+            <div>
+                <div class="flex justify-between items-center mb-3">
+                    <span class="font-bold text-xs">Select Size</span>
+                    <button class="text-xs underline text-neutral-500 hover:text-neutral-800">Size Guide</button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2" id="sizeGrid">
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 33
+                    </button>
+
+                    <button disabled
+                            class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium text-gray-300 cursor-not-allowed bg-white">
+                        EU 33.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 34
+                    </button>
+
+                    <button disabled
+                            class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium text-gray-300 cursor-not-allowed bg-white">
+                        EU 34.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 35
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 35.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 36
+                    </button>
+
+                    <button disabled
+                            class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium text-gray-300 cursor-not-allowed bg-white">
+                        EU 36.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 37
+                    </button>
+
+                    <button disabled
+                            class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium text-gray-300 cursor-not-allowed bg-white">
+                        EU 37.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 38
+                    </button>
+
+                    <button disabled
+                            class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium text-gray-300 cursor-not-allowed bg-white">
+                        EU 38.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 39
+                    </button>
+
+                    <button disabled
+                            class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium text-gray-300 cursor-not-allowed bg-white">
+                        EU 39.5
+                    </button>
+
+                    <button class="border border-(--btn-border) rounded-sm py-2.5 text-xs font-medium hover:border-black transition-colors">
+                        EU 40
+                    </button>
+
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2">
+                <button class="w-full bg-black text-white cursor-pointer rounded-full py-4 font-bold text-sm hover:bg-neutral-800 transition-colors">
+                    Add to Bag
+                </button>
+
+                <button id="fav2"
+                        class="group w-full border border-neutral-300 cursor-pointer rounded-full py-4 font-bold text-sm flex items-center justify-center gap-2 hover:border-neutral-500 transition-colors">
+                    Favorite
+                    <svg class="w-4 h-4 fill-transparent stroke-current stroke-[1.5] group-[.favorited]:fill-black transition-colors"
+                         viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                              d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+                    </svg>
+                </button>
+            </div>
+            <div>
+                <div>
+                    <p class="font-bold text-sm mb-1">Shipping</p>
+                    <p class="text-sm font-medium">You'll see our shipping options at checkout.</p>
+                </div>
+
+                <div class="text-sm font-medium leading-relaxed">
+                    <p>The radiance lives on in the Nike Air Force 1 '07, the b-ball icon that puts a fresh spin on what
+                        you
+                        know best: crisp leather, bold colors and the perfect amount of flash to make you shine. A
+                        subtle
+                        platform gives you just the right amount of height.</p>
+                    <ul class="list-disc list-inside text-black">
+                        <li>Shown: White/White/White/White</li>
+                        <li>Style: DD8959-100</li>
+                    </ul>
+                </div>
+
+                <button class="text-sm font-bold underline text-left hover:text-neutral-600 transition-colors">
+                    View Product Details
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="mt-24 py-6.5 flex justify-center items-center">
+    <div class="text-base text-neutral-500">©2025 Nike, Inc. All Rights Reserved</div>
+</footer>
+
+<script src="script.js"></script>
 </body>
 </html>

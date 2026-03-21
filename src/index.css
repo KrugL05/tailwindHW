@@ -1,1 +1,7 @@
 @import "tailwindcss";
+
+@theme {
+    --bg-input: #F7F7F7;
+    --btn-border: #C1C1C1;
+    --overlay-bg: rgba(179, 179, 179, 0.5);
+}
